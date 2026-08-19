@@ -5,6 +5,11 @@ import numpy as np
 import re
 import seaborn as sns
 import scienceplots  # noqa: F401
+from pathlib import Path
+
+# Anchored to this file's own location (scripts/) rather than the caller's
+# cwd -- matches the pattern in model/intersections_lean_code.py.
+REPO_ROOT = Path(__file__).resolve().parent.parent
 
 # === Configuration ===
 SHOW_PLOTS = False  # Set to True to display plots interactively
@@ -38,7 +43,7 @@ if USE_NEW_STYLING:
 
 # === Pfad zu deinen CSV-Dateien ===
 files = glob.glob(
-    r"./ACSOS/ACSOS_SISMO/*.csv"
+    str(REPO_ROOT / "results" / "ACSOS" / "ACSOS_SISMO" / "*.csv")
 )
 
 print(f"Found {len(files)} CSV files.")
@@ -175,7 +180,7 @@ plt.legend()
 plt.grid(True, linestyle="--", alpha=0.5)
 plt.tight_layout()
 
-plt.savefig("mixing_food_comparison.png", dpi=300)
+plt.savefig(str(REPO_ROOT / "mixing_food_comparison.png"), dpi=300)
 if SHOW_PLOTS:
     plt.show()
 
@@ -277,7 +282,7 @@ for j in range(num_plots, len(axes)):
 #plt.suptitle("Information mixing per information source", y=1.02)
 plt.tight_layout()
 
-plt.savefig("mixing_food_comparison_faceted.png", dpi=300, bbox_inches="tight")
+plt.savefig(str(REPO_ROOT / "mixing_food_comparison_faceted.png"), dpi=300, bbox_inches="tight")
 if SHOW_PLOTS:
     plt.show()
 
@@ -321,7 +326,7 @@ plt.title("Time to 50% information mixing")
 plt.grid(True, linestyle="--", alpha=0.5)
 plt.tight_layout()
 
-plt.savefig("time_to_50_mixing.png", dpi=300)
+plt.savefig(str(REPO_ROOT / "time_to_50_mixing.png"), dpi=300)
 if SHOW_PLOTS:
     plt.show()
 
@@ -346,7 +351,7 @@ plt.ylim(0, 1)
 plt.grid(True, linestyle="--", alpha=0.5)
 plt.tight_layout()
 
-plt.savefig("final_mixing_by_food.png", dpi=300)
+plt.savefig(str(REPO_ROOT / "final_mixing_by_food.png"), dpi=300)
 if SHOW_PLOTS:
     plt.show()
 

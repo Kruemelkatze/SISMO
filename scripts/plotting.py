@@ -4,6 +4,12 @@ import glob
 import numpy as np
 import re
 import os
+from pathlib import Path
+
+# Anchored to this file's own location (scripts/) rather than the caller's
+# cwd, so paths keep resolving the same way regardless of where this is run
+# from -- matches the pattern in model/intersections_lean_code.py.
+REPO_ROOT = Path(__file__).resolve().parent.parent
 
 # === Konfiguration ===
 NORMALIZE_TIME = True
@@ -12,17 +18,18 @@ TRUNCATE_SERIES = False
 # === Pfade ===
 virus_file_filter = "nodes=250"
 file_id = virus_file_filter + " - "
-plot_folder = "plots"
+plot_folder = str(REPO_ROOT / "plots")
 
 if not os.path.exists(plot_folder):
     os.makedirs(plot_folder)
 
 sismo_files = glob.glob(
-    r"./ACSOS/ACSOS_SISMO/*.color_counts.csv"
+    str(REPO_ROOT / "results" / "ACSOS" / "ACSOS_SISMO" / "*.color_counts.csv")
 )
 
 virus_files = glob.glob(
-    r"./ACSOS/ACSOS_VIRUS/*" + virus_file_filter + "*.color_counts.csv"
+    str(REPO_ROOT / "results" / "ACSOS" / "ACSOS_VIRUS")
+    + "/*" + virus_file_filter + "*.color_counts.csv"
 )
 
 print(f"Found {len(sismo_files)} SISMO files.")

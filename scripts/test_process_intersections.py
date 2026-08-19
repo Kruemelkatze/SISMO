@@ -184,7 +184,7 @@ def run_correctness_tests():
 # chunk_size, so num_processes=1 / chunk_size=100 defaults apply, matching
 # production). Each call also appends a row to output/py_intersection_timing.csv
 # (log_context="test") via the instrumentation now built into
-# lean_code_mp_kw9.process_intersections.
+# intersections_lean_code.process_intersections.
 # ---------------------------------------------------------------------------
 
 def run_scaling_benchmark(pseudopodia_counts=(5, 20, 50),
