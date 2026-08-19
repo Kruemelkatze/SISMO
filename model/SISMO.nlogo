@@ -68,8 +68,17 @@ patches-own [
 
 ;; SETUP
 to setup
+  ;; Pin NetLogo's (and, via the py extension, Python's) current directory to
+  ;; the repo root, one level up from this model's own directory, so every
+  ;; relative path below (file-open/export-view/py-side output/... writes)
+  ;; resolves the same way regardless of where the .nlogo file lives.
+  set-current-directory ".."
   py:setup py:python3
-  py:run "from lean_code_mp_kw9 import process_intersections"
+  ;; py's sys.path is seeded from its cwd at spawn time (repo root, per the
+  ;; set-current-directory above), not this model's own directory -- so
+  ;; intersections_lean_code.py (living in model/) needs an explicit path entry.
+  py:run "import sys\nsys.path.insert(0, 'model')"
+  py:run "from intersections_lean_code import process_intersections"
   random-seed Setup-Seed
   clear-all
   set food-placement-type "none"

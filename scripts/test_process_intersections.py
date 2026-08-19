@@ -1,5 +1,6 @@
 """
-Test / benchmark harness for lean_code_mp_kw9.process_intersections.
+Test / benchmark harness for intersections_lean_code.process_intersections
+(model/intersections_lean_code.py, formerly lean_code_mp_kw9.py).
 
 process_intersections is the only piece of the pathfinding pipeline that is
 actually callable from outside NetLogo (the A* search itself lives entirely
@@ -38,9 +39,12 @@ intersection testing if *both* its endpoints have marker == 0.
 
 import math
 import random
+import sys
 import time
+from pathlib import Path
 
-from lean_code_mp_kw9 import process_intersections
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "model"))
+from intersections_lean_code import process_intersections
 
 
 # ---------------------------------------------------------------------------

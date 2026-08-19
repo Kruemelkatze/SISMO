@@ -4,6 +4,13 @@ Scope: `lean_code_mp_kw9.py` and `SISMO_V12_FS.nlogo` (+ `network-creation.nls`,
 `a-star.nls`), investigating why every simulation step gets slower as the
 number and length of pseudopodia grow.
 
+> **Note:** since this was written, the repo was restructured. Every file
+> named below now lives under `model/`, and was renamed:
+> `SISMO_V12_FS.nlogo` → `model/SISMO.nlogo`,
+> `lean_code_mp_kw9.py` → `model/intersections_lean_code.py`.
+> `network-creation.nls` and `a-star.nls` kept their names, also in `model/`.
+> The analysis and all findings below are unaffected by the move.
+
 ## Root cause
 
 **Critical finding** (`network-creation.nls:5-6`):

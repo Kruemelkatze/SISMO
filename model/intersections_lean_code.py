@@ -2,10 +2,17 @@ import time
 import os
 import csv
 from multiprocessing import Pool
+from pathlib import Path
 
 eps = 1e-10
 
-TIMING_LOG_PATH = os.path.join("output", "py_intersection_timing.csv")
+# Anchored to this file's own location (model/) rather than the caller's cwd,
+# so timing always lands in <repo root>/output regardless of whether this is
+# imported by NetLogo (cwd pinned to repo root via set-current-directory) or
+# run directly from an arbitrary directory.
+REPO_ROOT = Path(__file__).resolve().parent.parent
+OUTPUT_DIR = REPO_ROOT / "output"
+TIMING_LOG_PATH = OUTPUT_DIR / "py_intersection_timing.csv"
 _TIMING_HEADER = ["timestamp", "context", "num_pseudopodia", "total_segments",
                    "build_time_s", "compute_time_s", "total_time_s",
                    "num_processes", "chunk_size"]
@@ -13,7 +20,7 @@ _TIMING_HEADER = ["timestamp", "context", "num_pseudopodia", "total_segments",
 
 def _log_timing(context, num_pseudopodia, total_segments, build_time, compute_time,
                  total_time, num_processes, chunk_size):
-    os.makedirs("output", exist_ok=True)
+    OUTPUT_DIR.mkdir(exist_ok=True)
     write_header = not os.path.exists(TIMING_LOG_PATH)
     with open(TIMING_LOG_PATH, "a", newline="") as f:
         writer = csv.writer(f)
